@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Clutch Score | Every Game. Every Moment.</title>
+  <meta name="description" content="Scores, fixtures and sports news across cricket, NRL, AFL, soccer and more.">
+  <style>
+    :root { --bg:#0b0e14; --surface:#141923; --border:#252e40; --text:#f3f5f8; --muted:#94a3b8; --accent:#38bdf8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { font-family:Arial, sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    a { color:inherit; text-decoration:none; }
+    button,input,select,textarea { font:inherit; }
+    .container { max-width:1140px; margin:auto; padding:0 20px; }
+    header { position:sticky; top:0; z-index:20; background:rgba(11,14,20,.96); border-bottom:1px solid var(--border); }
+    .nav { min-height:64px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .logo { font-weight:900; } .logo span,.eyebrow { color:var(--accent); }
+    nav { display:flex; gap:20px; color:var(--muted); font-size:.9rem; }
+    .hero { padding:42px 0; border-bottom:1px solid var(--border); background:linear-gradient(180deg,rgba(56,189,248,.05),transparent); }
+    .eyebrow { font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.1em; }
+    h1 { font-size:clamp(2rem,5vw,3.4rem); line-height:1.05; margin:8px 0; } h1 em { color:var(--accent); }
+    .hero p,.muted { color:var(--muted); } section { padding:38px 0; border-bottom:1px solid var(--border); }
+    h2 { font-size:1.65rem; } h3 { margin-bottom:8px; } .sub { color:var(--muted); margin:4px 0 18px; }
+    .sport-section { margin:22px 0; } .sport-title { padding-bottom:8px; border-bottom:1px solid var(--border); margin-bottom:14px; }
+    .round-section { margin:16px 0 24px; } .round-title { color:var(--muted); font-size:1rem; margin-bottom:10px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(265px,1fr)); gap:14px; }
+    .card,.form,.dialog,.club { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px; }
+    .card-head,.team,.card-foot { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .card-head { color:var(--muted); font-size:.82rem; margin-bottom:10px; }
+    .badge { background:rgba(56,189,248,.12); color:var(--accent); border-radius:6px; padding:3px 8px; font-size:.72rem; font-weight:800; }
+    .team { border-bottom:1px solid var(--border); padding:8px 0; font-weight:700; } .team:last-of-type { border:0; }
+    .tag { font-size:.68rem; background:#1e2636; border-radius:4px; padding:3px 6px; margin-right:4px; }
+    .score { font-family:monospace; } .card-foot { border-top:1px dashed var(--border); margin-top:10px; padding-top:10px; }
+    .btn,.action { border:1px solid var(--border); border-radius:8px; padding:8px 12px; cursor:pointer; color:var(--text); background:var(--surface); font-weight:700; }
+    .btn-primary { background:var(--accent); color:#06101c; border-color:var(--accent); } .action { font-size:.76rem; }
+    .form { margin:18px 0; } .row { display:flex; gap:10px; flex-wrap:wrap; margin:10px 0; }
+    input,select,textarea { background:var(--bg); border:1px solid var(--border); color:var(--text); border-radius:8px; padding:10px; }
+    .row input,.row select { flex:1; min-width:150px; } textarea { width:100%; min-height:70px; }
+    .pills { display:flex; gap:8px; flex-wrap:wrap; margin:12px 0; }
+    .pill { border:1px solid var(--border); border-radius:999px; background:var(--surface); color:var(--muted); padding:6px 12px; cursor:pointer; }
+    .pill.active { background:var(--accent); color:#06101c; border-color:var(--accent); }
+    .modal { position:fixed; inset:0; background:rgba(0,0,0,.8); display:none; align-items:center; justify-content:center; padding:20px; z-index:50; }
+    .modal.open { display:flex; } .dialog { width:min(520px,100%); } .field { margin:10px 0; }
+    .field label { display:block; color:var(--muted); font-size:.8rem; margin-bottom:4px; }
+    .field input,.field select { width:100%; } .pair { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .dialog-actions { display:flex; justify-content:flex-end; gap:8px; margin-top:14px; }
+    footer { text-align:center; padding:30px; color:var(--muted); font-size:.86rem; }
+    @media(max-width:650px) { nav { display:none; } .pair { grid-template-columns:1fr; } .hero { padding:28px 0; } }
+  </style>
+</head>
+<body>
+  <header><div class="container nav"><a class="logo" href="#">THE CLUTCH <span>SCORE.</span></a><nav><a href="#scores">Scores</a><a href="#news">News</a><a href="#teams">Teams</a></nav></div></header>
+  <main>
+    <section class="hero"><div class="container"><span class="eyebrow">the-clutch-score.com.au</span><h1>EVERY GAME. <em>EVERY MOMENT.</em></h1><p>Scores, fixtures and headlines across cricket, NRL, AFL, soccer, F1, basketball and NFL.</p></div></section>
+    <section id="scores"><div class="container">
+      <h2>Scores by sport, round and game</h2><p class="sub">Each sport has its own heading. Add as many rounds and games as you need.</p>
+      <div class="form"><h3>Add a game</h3><div class="row">
+        <select id="newSport" aria-label="Sport"><option>Cricket</option><option>NRL</option><option>AFL</option><option>Soccer</option><option>NFL</option><option>Basketball</option><option>Formula 1</option></select>
+        <input id="newRound" placeholder="Round (e.g. Round 1 or Test 1)">
+        <select id="newStatus" aria-label="Match status"><option>Upcoming</option><option>Live</option><option>Final</option></select>
+      </div><div class="row"><input id="newTeam1" placeholder="First team / competitor"><input id="newScore1" placeholder="First score" disabled><input id="newTeam2" placeholder="Second team / competitor"><input id="newScore2" placeholder="Second score" disabled></div>
+      <div class="row"><input id="newNote" placeholder="Game time, venue or note"><button class="btn btn-primary" id="addGame">Add game</button></div><p class="muted">For sports without head-to-head games, enter the competitor and leave the second team blank.</p></div>
+      <div id="scoreGroups"></div>
+    </div></section>
+    <section id="news"><div class="container"><span class="eyebrow">Latest headlines</span><h2>Sport news</h2>
+      <div class="form"><h3>Publish a story</h3><div class="row"><input id="newsTitle" placeholder="Headline"><select id="newsSport"><option>Cricket</option><option>NRL</option><option>AFL</option><option>Soccer</option><option>NFL</option><option>Basketball</option><option>Formula 1</option></select><input id="newsTag" placeholder="Tag (Feature, Preview)"></div><textarea id="newsBody" placeholder="Story text..."></textarea><button class="btn btn-primary" id="publishNews">Publish story</button></div>
+      <div class="pills" id="newsFilters"><button class="pill active" data-sport="All">All</button><button class="pill" data-sport="Cricket">Cricket</button><button class="pill" data-sport="NRL">NRL</button><button class="pill" data-sport="AFL">AFL</button><button class="pill" data-sport="Soccer">Soccer</button></div><div class="grid" id="newsGrid"></div>
+    </div></section>
+    <section id="teams"><div class="container"><span class="eyebrow">Find your club</span><h2>Every team. Your team.</h2>
+      <div class="form"><h3>Add a team</h3><div class="row"><input id="teamName" placeholder="Team name"><select id="teamSport"><option>Cricket</option><option>NRL</option><option>AFL</option><option>Soccer</option><option>NFL</option><option>Basketball</option><option>Formula 1</option></select><input id="teamLeague" placeholder="Competition"><button class="btn btn-primary" id="addTeam">Add team</button></div></div>
+      <input id="teamSearch" placeholder="Search teams or competitions..." style="width:100%;margin-bottom:12px"><div class="pills" id="teamFilters"><button class="pill active" data-sport="All">All</button><button class="pill" data-sport="Cricket">Cricket</button><button class="pill" data-sport="NRL">NRL</button><button class="pill" data-sport="AFL">AFL</button><button class="pill" data-sport="Soccer">Soccer</button></div><div class="grid" id="teamGrid"></div>
+    </div></section>
+  </main>
+  <footer>© The Clutch Score · the-clutch-score.com.au</footer>
+  <div class="modal" id="matchModal"><div class="dialog"><h3>Edit game</h3><input type="hidden" id="editId"><div class="field"><label for="editStatus">Status</label><select id="editStatus"><option>Upcoming</option><option>Live</option><option>Final</option></select></div><div class="field"><label for="editRound">Round</label><input id="editRound"></div><div class="pair"><div class="field"><label for="editTeam1">Team / competitor 1</label><input id="editTeam1"></div><div class="field"><label for="editScore1">Score 1</label><input id="editScore1"></div></div><div class="pair"><div class="field"><label for="editTeam2">Team / competitor 2</label><input id="editTeam2"></div><div class="field"><label for="editScore2">Score 2</label><input id="editScore2"></div></div><div class="field"><label for="editNote">Game time, venue or note</label><input id="editNote"></div><div class="dialog-actions"><button class="btn" id="closeMatch">Cancel</button><button class="btn btn-primary" id="saveMatch">Save game</button></div></div></div>
+  <div class="modal" id="storyModal"><div class="dialog"><h3 id="storyTitle"></h3><p class="muted" id="storyBody"></p><div class="dialog-actions"><button class="btn" id="closeStory">Close</button></div></div></div>
+  <script>
+    const defaultMatches = [
+      {id:1,sport:'Cricket',round:'Test Series',status:'Upcoming',team1:'Australia',score1:'',team2:'England',score2:'',note:'Test match · Pre-game'},
+      {id:2,sport:'NRL',round:'Round 1',status:'Upcoming',team1:'Penrith Panthers',score1:'',team2:'Melbourne Storm',score2:'',note:'Kickoff upcoming'},
+      {id:3,sport:'AFL',round:'Round 1',status:'Upcoming',team1:'Collingwood Magpies',score1:'',team2:'Brisbane Lions',score2:'',note:'First bounce upcoming'},
+      {id:4,sport:'Soccer',round:'Premier League',status:'Upcoming',team1:'Arsenal',score1:'',team2:'Liverpool',score2:'',note:'Kickoff upcoming'}
+    ];
+    const defaultNews=[{id:101,sport:'Cricket',tag:'Feature',title:'Test cricket has no shortage of drama',body:'Follow the biggest matches, rivalries and performances from around the world.'},{id:102,sport:'NRL',tag:'Match Preview',title:'This week\'s NRL contenders',body:'Preview the premiership matchups and keep track of the teams to watch.'},{id:103,sport:'Soccer',tag:'Around the League',title:'The Premier League title race heats up',body:'The latest fixtures, talking points and results from the biggest leagues.'}];
+    const defaultTeams=[{name:'Australia',sport:'Cricket',league:'International'},{name:'England',sport:'Cricket',league:'International'},{name:'Penrith Panthers',sport:'NRL',league:'NRL Premiership'},{name:'Melbourne Storm',sport:'NRL',league:'NRL Premiership'},{name:'Collingwood Magpies',sport:'AFL',league:'AFL Premiership'},{name:'Brisbane Lions',sport:'AFL',league:'AFL Premiership'},{name:'Arsenal',sport:'Soccer',league:'Premier League'},{name:'Liverpool',sport:'Soccer',league:'Premier League'}];
+    function load(key,fallback){try{const value=localStorage.getItem(key);return value?JSON.parse(value):fallback}catch{return fallback}}
+    let matches=load('clutchMatches',defaultMatches),news=load('clutchNews',defaultNews),teams=load('clutchTeams',defaultTeams),followed=new Set(load('clutchFollowed',[])),newsFilter='All',teamFilter='All';
+    function save(){localStorage.setItem('clutchMatches',JSON.stringify(matches));localStorage.setItem('clutchNews',JSON.stringify(news));localStorage.setItem('clutchTeams',JSON.stringify(teams));localStorage.setItem('clutchFollowed',JSON.stringify([...followed]))}
+    function esc(value){const el=document.createElement('span');el.textContent=value||'';return el.innerHTML}
+    const scoreGroups=document.querySelector('#scoreGroups');
+    function renderScores(){
+      scoreGroups.innerHTML='';
+      const sports=[...new Set(matches.map(game=>game.sport))];
+      sports.forEach(sport=>{
+        const sportSection=document.createElement('div');sportSection.className='sport-section';
+        sportSection.innerHTML=`<h3 class="sport-title">${esc(sport)}</h3>`;
+        const rounds=[...new Set(matches.filter(game=>game.sport===sport).map(game=>game.round||'Other games'))];
+        rounds.forEach(round=>{
+          const roundSection=document.createElement('div');roundSection.className='round-section';
+          roundSection.innerHTML=`<h4 class="round-title">${esc(round)}</h4><div class="grid"></div>`;
+          const grid=roundSection.querySelector('.grid');
+          matches.filter(game=>game.sport===sport&&(game.round||'Other games')===round).forEach(game=>{
+            const card=document.createElement('article');card.className='card';
+            card.innerHTML=`<div class="card-head"><span>${esc(game.note||'Game')}</span><span class="badge">${esc(game.status)}</span></div><div class="team"><span>${esc(game.team1)}</span><span class="score">${game.status==='Upcoming'?'—':esc(game.score1||'—')}</span></div>${game.team2?`<div class="team"><span>${esc(game.team2)}</span><span class="score">${game.status==='Upcoming'?'—':esc(game.score2||'—')}</span></div>`:''}<div class="card-foot"><span class="muted">${esc(game.round||'')}</span><span><button class="action" data-edit="${game.id}">Edit</button> <button class="action" data-delete="${game.id}">Remove</button></span></div>`;
+            grid.append(card);
+          });
+          sportSection.append(roundSection);
+        });
+        scoreGroups.append(sportSection);
+      });
+      scoreGroups.querySelectorAll('[data-edit]').forEach(button=>button.onclick=()=>openMatch(Number(button.dataset.edit)));
+      scoreGroups.querySelectorAll('[data-delete]').forEach(button=>button.onclick=()=>{matches=matches.filter(game=>game.id!==Number(button.dataset.delete));save();renderScores()});
+    }
+    const newStatus=document.querySelector('#newStatus'),newScore1=document.querySelector('#newScore1'),newScore2=document.querySelector('#newScore2');
+    function toggleNewScores(){const disabled=newStatus.value==='Upcoming';newScore1.disabled=disabled;newScore2.disabled=disabled;if(disabled){newScore1.value='';newScore2.value=''}}
+    newStatus.onchange=toggleNewScores;
+    document.querySelector('#addGame').onclick=()=>{
+      const team1=document.querySelector('#newTeam1'),team2=document.querySelector('#newTeam2'),round=document.querySelector('#newRound');
+      if(!team1.value.trim()){team1.focus();return} if(!round.value.trim()){round.focus();return}
+      matches.push({id:Date.now(),sport:document.querySelector('#newSport').value,round:round.value.trim(),status:newStatus.value,team1:team1.value.trim(),score1:newStatus.value==='Upcoming'?'':newScore1.value.trim(),team2:team2.value.trim(),score2:newStatus.value==='Upcoming'?'':newScore2.value.trim(),note:document.querySelector('#newNote').value.trim()||'Game'});
+      team1.value='';team2.value='';round.value='';newScore1.value='';newScore2.value='';document.querySelector('#newNote').value='';save();renderScores();
+    };
+    const matchModal=document.querySelector('#matchModal');
+    function openMatch(id){const game=matches.find(item=>item.id===id);if(!game)return;document.querySelector('#editId').value=game.id;document.querySelector('#editStatus').value=game.status;document.querySelector('#editRound').value=game.round;document.querySelector('#editTeam1').value=game.team1;document.querySelector('#editTeam2').value=game.team2;document.querySelector('#editScore1').value=game.score1||'';document.querySelector('#editScore2').value=game.score2||'';document.querySelector('#editNote').value=game.note||'';matchModal.classList.add('open')}
+    document.querySelector('#closeMatch').onclick=()=>matchModal.classList.remove('open');
+    document.querySelector('#saveMatch').onclick=()=>{const game=matches.find(item=>item.id===Number(document.querySelector('#editId').value));if(!game)return;game.status=document.querySelector('#editStatus').value;game.round=document.querySelector('#editRound').value.trim()||game.round;game.team1=document.querySelector('#editTeam1').value.trim()||game.team1;game.team2=document.querySelector('#editTeam2').value.trim();game.score1=game.status==='Upcoming'?'':document.querySelector('#editScore1').value.trim();game.score2=game.status==='Upcoming'?'':document.querySelector('#editScore2').value.trim();game.note=document.querySelector('#editNote').value.trim();save();renderScores();matchModal.classList.remove('open')};
+    function renderNews(){const grid=document.querySelector('#newsGrid');grid.innerHTML='';news.filter(item=>newsFilter==='All'||item.sport===newsFilter).forEach(item=>{const card=document.createElement('article');card.className='card';card.innerHTML=`<div class="card-head"><span>${esc(item.sport)}</span><span class="badge">${esc(item.tag)}</span></div><h3>${esc(item.title)}</h3><p class="muted">${esc(item.body.slice(0,120))}${item.body.length>120?'...':''}</p><div class="card-foot"><span class="muted">The Clutch Score</span><button class="action" data-story="${item.id}">Read story</button></div>`;grid.append(card)});grid.querySelectorAll('[data-story]').forEach(button=>button.onclick=()=>{const story=news.find(item=>item.id===Number(button.dataset.story));if(story){document.querySelector('#storyTitle').textContent=story.title;document.querySelector('#storyBody').textContent=story.body;document.querySelector('#storyModal').classList.add('open')}})}
+    document.querySelector('#publishNews').onclick=()=>{const title=document.querySelector('#newsTitle');if(!title.value.trim()){title.focus();return}news.unshift({id:Date.now(),sport:document.querySelector('#newsSport').value,tag:document.querySelector('#newsTag').value.trim()||'Latest',title:title.value.trim(),body:document.querySelector('#newsBody').value.trim()||'Full coverage from The Clutch Score.'});title.value='';document.querySelector('#newsTag').value='';document.querySelector('#newsBody').value='';save();renderNews()};
+    document.querySelector('#closeStory').onclick=()=>document.querySelector('#storyModal').classList.remove('open');
+    document.querySelectorAll('#newsFilters .pill').forEach(button=>button.onclick=()=>{document.querySelectorAll('#newsFilters .pill').forEach(item=>item.classList.remove('active'));button.classList.add('active');newsFilter=button.dataset.sport;renderNews()});
+    function renderTeams(){const grid=document.querySelector('#teamGrid'),query=document.querySelector('#teamSearch').value.trim().toLowerCase();grid.innerHTML='';teams.filter(team=>(teamFilter==='All'||team.sport===teamFilter)&&(!query||`${team.name} ${team.league} ${team.sport}`.toLowerCase().includes(query))).forEach(team=>{const card=document.createElement('div');card.className='club';card.innerHTML=`<strong>${esc(team.name)}</strong><p class="muted">${esc(team.sport)} · ${esc(team.league)}</p><button class="action" data-follow="${esc(team.name)}">${followed.has(team.name)?'✓ Following':'+ Follow'}</button> <button class="action" data-remove="${esc(team.name)}">Remove</button>`;grid.append(card)});grid.querySelectorAll('[data-follow]').forEach(button=>button.onclick=()=>{const name=button.dataset.follow;followed.has(name)?followed.delete(name):followed.add(name);save();renderTeams()});grid.querySelectorAll('[data-remove]').forEach(button=>button.onclick=()=>{teams=teams.filter(team=>team.name!==button.dataset.remove);followed.delete(button.dataset.remove);save();renderTeams()})}
+    document.querySelector('#addTeam').onclick=()=>{const name=document.querySelector('#teamName'),league=document.querySelector('#teamLeague');if(!name.value.trim()){name.focus();return}const sport=document.querySelector('#teamSport').value;teams.unshift({name:name.value.trim(),sport,league:league.value.trim()||sport+' Club'});followed.add(name.value.trim());name.value='';league.value='';save();renderTeams()};
+    document.querySelector('#teamSearch').oninput=renderTeams;
+    document.querySelectorAll('#teamFilters .pill').forEach(button=>button.onclick=()=>{document.querySelectorAll('#teamFilters .pill').forEach(item=>item.classList.remove('active'));button.classList.add('active');teamFilter=button.dataset.sport;renderTeams()});
+    renderScores();renderNews();renderTeams();
+  </script>
+</body>
+</html>
